@@ -1,0 +1,47 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0d1117; font-family: "Segoe UI", system-ui, sans-serif; color: #e6edf3; }
+#app { display: grid; grid-template-rows: 52px 1fr 30px; grid-template-columns: 168px 1fr; grid-template-areas: "top top" "side stage" "bot bot"; height: 100vh; }
+#topbar { grid-area: top; display: flex; align-items: center; gap: 14px; padding: 0 12px; background: linear-gradient(180deg, #1c2333, #141a26); border-bottom: 2px solid #f59e0b; }
+#brand { display: flex; align-items: baseline; gap: 8px; }
+#brand-mark { background: #f59e0b; color: #111; font-weight: 900; padding: 3px 7px; border-radius: 6px; font-size: 15px; }
+#brand-name { font-weight: 900; letter-spacing: 2px; font-size: 20px; color: #fbbf24; }
+#brand-sub { font-size: 10px; letter-spacing: 3px; color: #8b949e; }
+#scene-picker { display: flex; gap: 6px; margin-left: 10px; }
+#sim-controls { display: flex; gap: 6px; margin-left: auto; }
+button { background: #21262d; color: #e6edf3; border: 1px solid #30363d; border-radius: 7px; padding: 6px 10px; font-size: 12px; cursor: pointer; }
+button:hover { background: #2d333b; border-color: #f59e0b; }
+button.selected { background: #f59e0b; color: #111; font-weight: 700; border-color: #fbbf24; }
+#toolbar { grid-area: side; background: #161b26; border-right: 1px solid #30363d; padding: 10px; overflow-y: auto; }
+#toolbar h2 { font-size: 10px; letter-spacing: 3px; color: #f59e0b; margin: 12px 0 6px; }
+#toolbar h2:first-child { margin-top: 0; }
+#part-palette, #material-palette, #tool-palette { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+#tool-palette { grid-template-columns: 1fr; }
+.part-btn { display: flex; align-items: center; gap: 6px; justify-content: flex-start; }
+.part-icon { display: inline-block; width: 16px; height: 16px; flex: none; }
+.part-icon.crate { background: #b45309; border: 2px solid #92400e; }
+.part-icon.plank { background: #d97706; height: 7px; border: 1px solid #92400e; }
+.part-icon.beam { background: #64748b; height: 7px; border: 1px solid #334155; }
+.part-icon.ball { background: #38bdf8; border-radius: 50%; }
+.part-icon.wheel { background: #111; border: 3px solid #9ca3af; border-radius: 50%; }
+.part-icon.boulder { background: #6b7280; border-radius: 45% 55% 50% 50%; }
+.part-icon.barrel { background: #dc2626; border-radius: 4px; }
+.part-icon.balloon { background: #f472b6; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; }
+#gravity-control { margin-top: 12px; font-size: 12px; }
+#gravity-slider { width: 100%; accent-color: #f59e0b; }
+#hint-box { margin-top: 10px; font-size: 11px; line-height: 1.5; color: #9ca3af; background: #0d1117; border: 1px dashed #30363d; border-radius: 7px; padding: 8px; }
+#stage-wrap { grid-area: stage; position: relative; min-width: 0; }
+#game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+#challenge-panel { position: absolute; top: 10px; right: 10px; width: 230px; background: rgba(13,17,23,.88); border: 1px solid #f59e0b; border-radius: 10px; padding: 10px 12px; }
+#challenge-title { font-size: 9px; letter-spacing: 3px; color: #f59e0b; }
+#challenge-name { font-size: 16px; font-weight: 800; margin: 3px 0; }
+#challenge-desc { font-size: 11px; color: #c9d1d9; line-height: 1.4; }
+#challenge-progress { height: 8px; background: #21262d; border-radius: 4px; margin: 8px 0 4px; overflow: hidden; }
+#challenge-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #f59e0b, #fbbf24); transition: width .2s; }
+#challenge-stars { font-size: 15px; color: #fbbf24; letter-spacing: 4px; }
+#stats-panel { position: absolute; left: 10px; bottom: 10px; display: flex; gap: 8px; font-size: 11px; }
+#stats-panel span { background: rgba(13,17,23,.85); border: 1px solid #30363d; border-radius: 6px; padding: 4px 8px; }
+#toast { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); background: #f59e0b; color: #111; font-weight: 800; font-size: 14px; padding: 8px 18px; border-radius: 20px; opacity: 0; transition: opacity .3s; pointer-events: none; }
+#toast.show { opacity: 1; }
+#bottombar { grid-area: bot; display: flex; justify-content: space-between; align-items: center; padding: 0 12px; font-size: 11px; color: #8b949e; background: #141a26; border-top: 1px solid #30363d; }
+#goal-banner { color: #fbbf24; font-weight: 700; }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

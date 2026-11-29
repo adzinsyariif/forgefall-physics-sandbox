@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FORGEFALL — Physics Sandbox</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand"><span id="brand-mark">FF</span><span id="brand-name">FORGEFALL</span><span id="brand-sub">PHYSICS SANDBOX</span></div>
+    <div id="scene-picker" role="group" aria-label="Preset scenes">
+      <button data-scene="tower" class="scene-btn">Tower Wreck</button>
+      <button data-scene="bridge" class="scene-btn">Bridge Run</button>
+      <button data-scene="catapult" class="scene-btn">Catapult Lab</button>
+      <button data-scene="pendulum" class="scene-btn">Pendulum Yard</button>
+      <button data-scene="empty" class="scene-btn">Empty Yard</button>
+    </div>
+    <div id="sim-controls">
+      <button id="btn-pause" title="Pause / resume (Space)">❚❚ Pause</button>
+      <button id="btn-slow" title="Slow motion (S)">Slow-Mo</button>
+      <button id="btn-step" title="Step one frame (.)">Step</button>
+      <button id="btn-reset" title="Reset scene (R)">Reset</button>
+      <button id="btn-clear" title="Clear all parts (C)">Clear</button>
+    </div>
+  </header>
+  <aside id="toolbar" aria-label="Build toolbar">
+    <h2>BUILD</h2>
+    <div id="part-palette">
+      <button data-part="crate" class="part-btn"><span class="part-icon crate"></span>Crate</button>
+      <button data-part="plank" class="part-btn"><span class="part-icon plank"></span>Plank</button>
+      <button data-part="beam" class="part-btn"><span class="part-icon beam"></span>Beam</button>
+      <button data-part="ball" class="part-btn"><span class="part-icon ball"></span>Ball</button>
+      <button data-part="wheel" class="part-btn"><span class="part-icon wheel"></span>Wheel</button>
+      <button data-part="boulder" class="part-btn"><span class="part-icon boulder"></span>Boulder</button>
+      <button data-part="barrel" class="part-btn"><span class="part-icon barrel"></span>Barrel</button>
+      <button data-part="balloon" class="part-btn"><span class="part-icon balloon"></span>Balloon</button>
+    </div>
+    <h2>MATERIAL</h2>
+    <div id="material-palette">
+      <button data-material="wood" class="mat-btn selected">Wood</button>
+      <button data-material="steel" class="mat-btn">Steel</button>
+      <button data-material="glass" class="mat-btn">Glass</button>
+      <button data-material="rubber" class="mat-btn">Rubber</button>
+    </div>
+    <h2>TOOLS</h2>
+    <div id="tool-palette">
+      <button data-tool="place" class="tool-btn selected">Place (1)</button>
+      <button data-tool="drag" class="tool-btn">Grab &amp; Throw (2)</button>
+      <button data-tool="weld" class="tool-btn">Weld (3)</button>
+      <button data-tool="spring" class="tool-btn">Spring (4)</button>
+      <button data-tool="rope" class="tool-btn">Rope (5)</button>
+      <button data-tool="blast" class="tool-btn">Blast (6)</button>
+      <button data-tool="erase" class="tool-btn">Erase (7)</button>
+    </div>
+    <div id="gravity-control">
+      <label for="gravity-slider">Gravity <span id="gravity-value">1.00×</span></label>
+      <input id="gravity-slider" type="range" min="-100" max="200" value="100">
+    </div>
+    <div id="hint-box">Click to place. R rotates ghost. Drag parts to throw. Weld two parts to build vehicles.</div>
+  </aside>
+  <main id="stage-wrap">
+    <canvas id="game" aria-label="FORGEFALL physics sandbox canvas"></canvas>
+    <div id="challenge-panel">
+      <div id="challenge-title">CHALLENGE</div>
+      <div id="challenge-name">Topple the Tower</div>
+      <div id="challenge-desc">Knock the golden crate off the tower.</div>
+      <div id="challenge-progress"><div id="challenge-bar"></div></div>
+      <div id="challenge-stars">☆ ☆ ☆</div>
+    </div>
+    <div id="stats-panel">
+      <span id="stat-bodies">0 parts</span><span id="stat-fps">60 fps</span><span id="stat-mode">BUILD</span>
+    </div>
+    <div id="toast"></div>
+  </main>
+  <footer id="bottombar">
+    <span>Mouse: place / drag &nbsp;·&nbsp; R rotate &nbsp;·&nbsp; Space pause &nbsp;·&nbsp; S slow-mo &nbsp;·&nbsp; 1–7 tools &nbsp;·&nbsp; B blast at cursor &nbsp;·&nbsp; Wheel zoom</span>
+    <span id="goal-banner">Goal: build, weld, launch — wreck it, then rebuild it better.</span>
+  </footer>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
